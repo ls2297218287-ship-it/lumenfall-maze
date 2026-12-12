@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumenfall Maze — Find the Gilded Exit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title-block">
+      <h1>LUMENFALL <span>MAZE</span></h1>
+      <p class="tagline">Guide the wisp through the twilight labyrinth. Gather star shards, follow the golden beacon, escape.</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-sound" class="icon-btn" title="Toggle sound (M)" aria-label="Toggle sound">♪</button>
+      <button id="btn-pause" class="icon-btn" title="Pause (P)" aria-label="Pause">❚❚</button>
+      <button id="btn-restart" class="icon-btn" title="Restart level (R)" aria-label="Restart level">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage-wrap">
+      <canvas id="game"></canvas>
+
+      <div id="overlay-start" class="overlay">
+        <div class="panel">
+          <div class="panel-orb"></div>
+          <h2>Lumenfall Maze</h2>
+          <p class="panel-sub">Every labyrinth is grown fresh from a seed — no two escapes are alike.<br>
+          The <strong class="gold">golden beacon</strong> marks the exit. Your map fills in as you explore.</p>
+          <div class="difficulty" role="group" aria-label="Difficulty">
+            <button data-diff="0" class="diff-btn">Explorer<small>gentle maze</small></button>
+            <button data-diff="1" class="diff-btn selected">Wayfarer<small>classic maze</small></button>
+            <button data-diff="2" class="diff-btn">Labyrinthine<small>vast &amp; winding</small></button>
+          </div>
+          <button id="btn-play" class="primary-btn">▶&nbsp; Enter the maze</button>
+          <div class="keys">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move</span>
+            <span><kbd>Click</kbd> a tile to pathfind there</span>
+            <span><kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="overlay-pause" class="overlay hidden">
+        <div class="panel small">
+          <h2>Paused</h2>
+          <p class="panel-sub">The wisp waits, patiently glowing.</p>
+          <button id="btn-resume" class="primary-btn">▶&nbsp; Resume</button>
+          <button id="btn-pause-restart" class="ghost-btn">Restart level</button>
+        </div>
+      </div>
+
+      <div id="overlay-win" class="overlay hidden">
+        <div class="panel">
+          <div class="panel-orb gold-orb"></div>
+          <h2 id="win-title">You escaped!</h2>
+          <div id="win-stars" class="stars">★★★</div>
+          <div class="win-grid">
+            <div><label>Time</label><strong id="win-time">0:00.0</strong></div>
+            <div><label>Steps</label><strong id="win-steps">0</strong></div>
+            <div><label>Star shards</label><strong id="win-shards">0 / 3</strong></div>
+            <div><label>Score</label><strong id="win-score">0</strong></div>
+          </div>
+          <p id="win-best" class="panel-sub"></p>
+          <button id="btn-next" class="primary-btn">Next labyrinth →</button>
+          <button id="btn-replay" class="ghost-btn">Replay this maze</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <div class="card stats">
+        <div class="stat"><label>Level</label><strong id="st-level">1</strong></div>
+        <div class="stat"><label>Time</label><strong id="st-time">0:00.0</strong></div>
+        <div class="stat"><label>Steps</label><strong id="st-steps">0</strong></div>
+        <div class="stat"><label>Games</label><strong id="st-games">0</strong></div>
+        <div class="stat"><label>Shards</label><strong id="st-shards">◆ 0/3</strong></div>
+        <div class="stat"><label>Score</label><strong id="st-score">0</strong></div>
+      </div>
+
+      <div class="card map-card">
+        <div class="card-head"><span>Exploration map</span><span id="map-pct">0%</span></div>
+        <canvas id="minimap" width="264" height="196"></canvas>
+        <div class="legend">
+          <span><i class="dot player-dot"></i>You</span>
+          <span><i class="dot exit-dot"></i>Gilded exit</span>
+          <span><i class="dot shard-dot"></i>Star shard</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span>Best times</span><span id="seed-label" class="seed"></span></div>
+        <ul id="best-list" class="best-list"><li class="empty">No escapes yet — your records will appear here.</li></ul>
+      </div>
+
+      <div class="card howto">
+        <div class="card-head"><span>How to play</span></div>
+        <ul>
+          <li>Move with <kbd>WASD</kbd> / arrow keys, or <kbd>click</kbd> any tile and the wisp will pathfind to it.</li>
+          <li>Unexplored paths lie in twilight — your map fills in as you roam.</li>
+          <li>Collect <span class="cyan">◆ star shards</span> for bonus score, then reach the <span class="gold">golden exit</span>.</li>
+          <li>Each level grows larger. Faster, shorter escapes earn more stars.</li>
+        </ul>
+        <button id="btn-new" class="ghost-btn wide">✦ New random maze</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Lumenfall Maze · an original procedural labyrinth · works fully offline · MIT licensed</footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
