@@ -1,5 +1,11 @@
 # Lumenfall Maze
 
+[![make.fun bounty](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/bounty/best-maze-game-20261212-1200)
+![rank](https://make.fun/badge/best-maze-game-20261212-1200/ls2297218287-ship-it/lumenfall-maze/rank.svg)
+![reward](https://make.fun/badge/best-maze-game-20261212-1200/ls2297218287-ship-it/lumenfall-maze/reward.svg)
+
+Entry for the make.fun bounty: [Make the best maze game](https://make.fun/bounty/best-maze-game-20261212-1200)
+
 An original procedural labyrinth game for the desktop browser. Guide a glowing
 wisp through a twilight maze that is grown fresh from a seed every level —
 gather star shards, watch your exploration map fill in, and escape through the
